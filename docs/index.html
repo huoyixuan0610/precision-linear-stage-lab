@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AX-500 · 精密直线运动台</title><link rel="stylesheet" href="assets/console.css"></head>
+<body>
+<header><div><span class="symbol"><i></i></span><strong>AX-500</strong><span>精密直线运动台</span><nav><a href="#station">整机实训</a><a href="#design">选型复算</a><a href="#files">工程资料</a><a href="manual/AX500.pdf">图解手册 ↗</a></nav></div></header>
+<main>
+<div id="station" class="lead"><div><span class="eyebrow">01　/　运动与测量</span><h1>双导轨滚珠丝杠检测台</h1></div><p>离线教学模型　·　基准装配 <b>Ø20 × 10</b>　/　<b>400 W</b></p></div>
+<div class="workspace">
+<article class="scene">
+<div class="tools" id="views"><button data-view="iso" class="on">整机</button><button data-view="inside">去台板</button><button data-view="explode">爆炸图</button><button data-view="motor">传动端</button><button data-view="nut">螺母座</button><button data-view="rail">滑块</button><button data-view="top">俯视</button><button data-view="side">侧视</button></div>
+<div id="viewport"><div id="host"></div>
+<span id="status">就绪</span><span id="viewNote">拖动旋转　滚轮缩放　点选零件</span>
+<div id="zoom"><button id="tags" title="显示或隐藏标注">标注</button><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button></div>
+<div class="axis">←　−X　　<span>行程 500 mm</span>　　+X　→</div>
+</div>
+<div class="telemetry"><div>台板位置 <small>mm</small><b id="pos">0</b></div><div>线速度 <small>mm/s</small><b id="vel">0</b></div><div>丝杠转速 <small>r/min</small><b id="rpm">0</b></div><div>电机转矩 <small>N·m</small><b id="torque">0</b></div></div>
+<div class="transport">
+<div class="slide"><b>−250</b><input type="range" min="-250" max="250" value="0" step=".05" id="travel" aria-label="静态台位"><b>+250</b></div>
+<div class="row"><button class="prime" id="run">▶　往返一周</button><button id="pause" disabled>暂停</button><button id="home">回中</button>
+<select id="rate" aria-label="演示速度"><option value="1">1× 原速</option><option value=".5">0.5× 慢放</option><option value=".1">0.1× 细看</option></select><small id="clock">静态定位</small></div>
+</div></article>
+<article class="right">
+<div class="tabs"><button class="on" data-panel="learn">看装配</button><button data-panel="work">排故实训</button><button data-panel="inspect">装配验收</button></div>
+<section id="learn">
+<div class="sub">部件清单　/　34 类 · 125 件</div>
+<select id="part" aria-label="部件"></select>
+<div id="details"></div><div class="hr"></div>
+<h3>动力怎么到达台板？</h3>
+<ol class="tour">
+<li><button data-go="motor">看传动端 ↗</button>电机带动膜片联轴器，固定端承担轴向定位。</li>
+<li><button data-go="nut">看螺母座 ↗</button>丝杠每转一圈，螺母沿 X 移动 10 mm，连接座带动台板。</li>
+<li><button data-go="rail">看滑块 ↗</button>两轨四滑块约束台板姿态。移动到两端，比较滑块和导轨端面的距离。</li>
+</ol>
+<div class="zone"><small>最近滑块至轨端</small><strong id="margin">281.25 mm</strong></div>
+<button class="wide" data-panel="work">做一次终点偏差排查　→</button>
+</section>
+<section id="work" hidden>
+<div class="sub">模拟工单　/　同样的 +50 μm</div>
+<div class="row"><select id="order" aria-label="模拟工单"><option value="A">工单 A</option><option value="B">工单 B</option></select><button id="reset">重开工单</button><button id="save" disabled>导出 CSV</button></div>
+<div id="notice" role="status"></div>
+<svg id="chart" viewBox="0 0 350 145" aria-label="双向定位误差"></svg>
+<div class="legend"><span>● 正向</span><span>◆ 反向</span><small>横轴 mm　纵轴 μm</small></div>
+<div id="scores"></div>
+<div class="ops"><button id="measure" class="prime">① 双向测量</button><button id="verify">③ 往返复验</button><button id="cool">② 稳定温度</button><button id="preload">② 调整换向间隙</button></div>
+<div class="row"><button id="close">确认关闭工单</button><b id="passes"></b></div>
+<details><summary>判据、操作与记录</summary><p>先测量，再任选一种干预。每次复验要走完整个循环。模拟判据为峰值加 2 μm 不超过 25 μm、方向差加 4 μm 不超过 10 μm，均为本练习设置。切换或重开会清空当前记录。</p><ol id="events"></ol></details>
+</section>
+<section id="inspect" hidden>
+<div class="sub">装配量检　/　单位 μm</div>
+<h3>两条导轨能否装在一起？</h3>
+<p>按 HG20、Z0 和本设计 180 mm 跨距，平行度上限 25，高差上限 46.8。给每个读数附加 ±3 的演示不确定度。</p>
+<div id="preset" class="row"><button data-fit="0">正常</button><button data-fit="1">临界</button><button data-fit="2">超差</button></div>
+<label>侧基准平行度 P　<b id="pp"></b><input id="parallel" type="range" min="0" max="60" value="12"></label>
+<label>高度差 S₁　<b id="ss"></b><input id="height" type="range" min="0" max="80" value="18"></label>
+<div id="decision"></div>
+<p>量表扫侧基准和上表面。临界值先复核测量，再评估配磨或调整。这里只判几何装配条件。</p>
+<button class="wide" id="badrail">反例　换成 690 mm 短轨</button>
+<p id="railresult"></p></section>
+</article></div>
+<p class="smallnote">拖动滑杆只看静态位置。往返从负端预置启动，转矩按理想梯形速度分段计算。爆炸图、端位和螺旋线仅作结构示意，禁止用作机台控制或装配指令。</p>
+<div id="design" class="lead"><div><span class="eyebrow">02　/　部件与工况</span><h2>同一任务，怎样选传动方案？</h2></div><p>30 kg 移动总质量　·　250 mm/s　·　2.5 m/s²</p></div>
+<article class="sheet"><div id="choices" class="tools"></div><div id="result"></div>
+<details><summary>转矩与惯量怎样计算？</summary><p>丝杠每转移动 10 mm。最高转速等于 60 × 线速度 ÷ 导程。加速时要克服惯性、导向阻力和旋转阻力。循环等效转矩按各段的转矩平方乘持续时间求和，再除以总时长后开方。停留时假定无保持转矩。详见选型计算书。</p></details></article>
+<div class="checks"><article class="sheet"><span class="eyebrow">结构校核</span><h3>下移台板 4 mm 会怎样？</h3><p id="trap"></p><button data-go="nut">回到三维螺母座 ↑</button></article>
+<article class="sheet"><span class="eyebrow">导轨载荷</span><h3>额定载荷高，就不用看偏心吗？</h3><p id="force"></p><a href="plate.svg">查看台板刚度计算图 ↗</a></article>
+<article class="sheet"><span class="eyebrow">工单复核</span><h3>同样偏了 50 μm，先查哪里？</h3><p>先在实训台完成一次双向测量。再对比两组模拟读数，观察误修、调整和三次复验分别改变了什么。</p><a href="checks/example-A.csv">工单 A · CSV ↗</a>　<a href="checks/example-B.csv">工单 B · CSV ↗</a></article></div>
+<div id="files" class="lead"><div><span class="eyebrow">03　/　交付文件</span><h2>工程资料</h2></div></div>
+<article class="sheet files"><a href="manual/AX500.pdf">图解手册 PDF</a><a href="cad/drawings.pdf">装配与孔位图 PDF</a><a href="cad/AX500.step">整机 STEP</a><a href="cad/BOM.csv">零部件清单</a><a href="cad/holes.csv">主要孔位表</a><a href="选型对比.csv">选型对比</a><a href="manual/engineering.html">计算书与厂商资料</a><a href="media/AX500.mp4">实操演示 MP4</a></article>
+<footer>AX-500　·　独立概念设计与离线教学　/　AI 辅助开发　·　未做实物验收　·　网页无需联网，外部资料需联网查看</footer>
+</main>
+<script src="assets/three.r160.min.js"></script><script src="assets/cad.js"></script><script src="assets/data.js"></script><script src="assets/engine.js"></script><script src="assets/viewer.js"></script><script src="assets/console.js"></script>
+</body></html>

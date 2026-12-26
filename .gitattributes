@@ -1,0 +1,11 @@
+* -text
+*.png binary
+*.pdf binary
+*.mp4 binary
+*.step -diff
+docs/assets/cad.js -diff
+docs/assets/data.js -diff
+docs/assets/three.r160.min.js linguist-vendored
+docs/assets/cad.js linguist-generated
+docs/assets/data.js linguist-generated
+docs/cad/*.step linguist-generated

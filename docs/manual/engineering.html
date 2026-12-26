@@ -1,0 +1,1120 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AX-500 工程计算书</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{background:#edf2f4;font:16px/1.85 'Segoe UI','Microsoft YaHei',sans-serif;color:#193349;margin:0}nav{background:#112f46;color:white;padding:12px 4%;display:flex;gap:24px;flex-wrap:wrap;position:sticky;top:0;z-index:4}nav a{color:#aee6e0}section{max-width:1060px;background:white;border:1px solid #d2e0e7;border-radius:12px;margin:20px auto;padding:22px 4%;scroll-margin-top:100px;overflow-wrap:anywhere}h1{font-size:27px;margin:6px 0 15px}h2{font-size:22px;border-top:1px solid #c7d8df;padding-top:20px}h3,b,strong{color:#006b65}a{color:#006a79;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}table{width:100%;display:block;overflow:auto;border-collapse:collapse;font-size:14px}th,td{padding:7px 11px;text-align:left;border:1px solid #d6e2e6}th{background:#12354b;color:white}tr:nth-child(even){background:#f2f7f9}img{max-width:100%}pre{background:#f0f5f8;padding:15px;white-space:pre-wrap;overflow:auto}code{background:#ecf3f6} @media print{nav{display:none}section{break-before:page;max-width:none;border:none;padding:0}td,th{font-size:11px;padding:4px}h2,h3{break-after:avoid}tr{break-inside:avoid}}</style><nav><a href="../index.html">← 实训台</a><a href="#c0">设计复核</a><a href="#c1">选型计算书</a><a href="#c2">安装接口核对</a><a href="#c3">导轨与载荷</a><a href="#c4">台板刚度</a></nav><section id="c0"><h1>AX-500 的设计依据和评审记录</h1>
+<p>本机的设计输入为水平移动检测夹具。选定 500 mm 行程、30 kg 总移动质量上限、250 mm/s 速度、2.5 m/s² 加速度，每端停 0.5 s。这是一个独立的训练任务，尚未取得某家工厂的验收规范。额定筛查、几何装配和模拟诊断分别给出结论。</p>
+<h2>1　运动部件有多重</h2>
+<p>根据<a href="../mass.py">质量核算脚本</a>读取<a href="../cad/BOM.csv">装配清单</a>和网页同源的移动件，汇总<a href="../cad/mass.json">质量估算</a>。自制台板、挡片、螺母座暂按 2.70 g/cm³ 铝合金计算，螺钉按 7.85 g/cm³ 钢计算，均为设计假设，沉孔及圆柱形简化螺纹会影响体积。滑块按 <a href="https://www.hiwin.de/en/Products/Linear-guideways/Blocks/Ball-guides/Series-HG-QH/HGW-QHW/HGW20CCZ0H/p/5-001114">HIWIN 单品</a> 每块 0.4 kg 含端盖，螺母按 <a href="https://tech.thk.com/upload/catalog_claim/pdf/393e_sda_v.pdf#page=11">THK 393E 表</a> 每件 0.25 kg。丝杠绕轴转动，已进转动惯量，不计入平移质量。</p>
+<table>
+<thead>
+<tr>
+<th>随行部分</th>
+<th style="text-align: right;">kg</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>台板 T01</td>
+<td style="text-align: right;">3.618</td>
+<td>由扣孔后的体积计算</td>
+</tr>
+<tr>
+<td>四滑块、螺母</td>
+<td style="text-align: right;">1.850</td>
+<td>G03 已含在 G02 内</td>
+</tr>
+<tr>
+<td>螺母座和挡片</td>
+<td style="text-align: right;">0.349</td>
+<td>N02、P01</td>
+</tr>
+<tr>
+<td>随动紧固件</td>
+<td style="text-align: right;">0.234</td>
+<td>F03、F04、F06、F09</td>
+</tr>
+<tr>
+<td>20 kg 工装及物料加入后</td>
+<td style="text-align: right;">26.051</td>
+<td>余量约 3.949 kg，供拖链随动段、线缆、附件及估算误差分配</td>
+</tr>
+</tbody>
+</table>
+<p>若单独把工装加到 25 kg，合计已约 31.05 kg，超出设计输入。最终应按装配称重及重心测量重新核算。导轨载荷按 30 kg 上限和假设的整机重心，台板弯曲按工装局部的 20 kg 外载。这两个计算目的不同。</p>
+<h2>2　装配验收和返工记录</h2>
+<table>
+<thead>
+<tr>
+<th>核查</th>
+<th>首次发现</th>
+<th>修订和证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>连接关系</td>
+<td>底装 F01 朝向错误，16 个实例各与基板重叠约 597 mm³</td>
+<td>反向安装，头部沉入底面，新增检查验证头部最低点</td>
+</tr>
+<tr>
+<td>工装孔净壁</td>
+<td>旧工装孔排 Y±36，距离相邻沉孔外缘仅约 0.70 mm</td>
+<td>改到 Y±42，最近净壁约 6.62 mm</td>
+</tr>
+<tr>
+<td>末列地脚孔</td>
+<td>原 X400，距右缘只余 1 mm</td>
+<td>移到 X390，右侧 11 mm，至长边 8 mm。校核全部十孔</td>
+</tr>
+<tr>
+<td>螺母法兰</td>
+<td>台板底面 Z72，法兰最高 Z69</td>
+<td>分别做名义距离检查和台板单独降低 4 mm 的反例。仅与法兰的重叠约 101.02 mm³</td>
+</tr>
+<tr>
+<td>导轨长度</td>
+<td>极位滑块外端到原点为 358.75 mm</td>
+<td>780 mm 长导轨余 31.25 mm，改成 690 mm 后短 13.75 mm</td>
+</tr>
+</tbody>
+</table>
+<p>以 <a href="../cad/audit.json">STEP 回读和碰撞记录</a> 为准。导入 STEP，核实 125 个有效立体及每件的形心、体积。复用生成装配的源实体在中心位置筛查所有零件对，其余八个位置只重算相对运动的组合。先筛外接框，再用 Open Cascade 对候选对做布尔求交，体积门槛 0.0001 mm³。另做连续极限外廓的净距计算。采样不能证明任意角度、制造公差及变形下都没有干涉。</p>
+<p>轴端用定制接口。丝杠沟槽、螺纹、轴承内部、密封件和部分夹紧细节采用等效几何。螺旋线只在演示页显示。CAD 与清单中的 125 件包含外购总成的拆分件，不能将每项都当采购行。整机 STEP 用 X 向行程，零件 STEP 保留装配坐标。<strong>未建冷却、拖链、润滑、防护、实体硬止挡或独立安全回路。</strong>生产图与实物试验必须另做。</p>
+<h2>3　两张模拟工单</h2>
+<p>测量横坐标 s = X + 250 mm。每 50 mm 取点，从 0 到 500；同位置正反读数配对，CSV 的反向列按位置升序列出。模型用 e± = 0.012 × s × ΔT ± b/2 + j，单位 μm。第一项按 <a href="https://www.thk.com/us/en/products/ball_screw/selection/0012/">THK 式 43</a> 的均匀自由热伸长，b 为换向时的方向差。初检 j = 0，三个复验循环分别用 0.4 sin[(点序号 + 1) × 循环序号] 做可复现微扰，点序号从 0 起。读数由公式产生，未与硬件相连。</p>
+<table>
+<thead>
+<tr>
+<th>案例</th>
+<th style="text-align: right;">ΔT</th>
+<th style="text-align: right;">b</th>
+<th style="text-align: right;">正向终点</th>
+<th style="text-align: right;">反向终点</th>
+<th>先核实</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right;">8 K</td>
+<td style="text-align: right;">4 μm</td>
+<td style="text-align: right;">+50</td>
+<td style="text-align: right;">+46</td>
+<td>同向斜率，测丝杠本体温度和参考尺漂移</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align: right;">3 K</td>
+<td style="text-align: right;">64 μm</td>
+<td style="text-align: right;">+50</td>
+<td style="text-align: right;">−14</td>
+<td>大方向差，稳定温度后同点交替换向，查联接、预紧及反馈</td>
+</tr>
+<tr>
+<td>实训恢复态</td>
+<td style="text-align: right;">3 K</td>
+<td style="text-align: right;">4 μm</td>
+<td style="text-align: right;">+20</td>
+<td style="text-align: right;">+16</td>
+<td>复验峰值并保留原始数据</td>
+</tr>
+</tbody>
+</table>
+<p>温度干预只将 ΔT 置为 3 K，间隙干预只将 b 置为 4 μm。干预后先即时计算预期值，再用三轮往返复验确认。每轮峰值加 2 μm 不超过 25 μm，方向差加 4 μm 不超过 10 μm。这里用单点 ±2 μm 的最坏组合，属于人为设置的门槛，未经量具校准。示例 CSV 的 state_at_export 记录导出时整单状态，pass 表示各步本身是否通过。复验期间中止不增加次数，超差会清零。浏览器暂停只是教学冻结。</p>
+<h2>4　真机差距怎样验证</h2>
+<p>先核供应商轴端订货图和电机限扭，再做基准面、导轨平行度及等高差复核。验收需另备独立位移基准，用同一坐标系记录时间、指令位置、实际位置、方向、载荷和多点温度。把完整的一轮冷启动和另一轮热循环分开，冻结补偿参数后用未见过的热循环检查最大误差、重复性和方向差。缺少量测不确定度、正式验收条款或独立循环时保留结论。</p></section><section id="c1"><h1>AX-500 水平检测滑台 ｜ 丝杠与驱动选型计算书</h1>
+<p><strong>设计结论</strong>　保留 THK SDA2010V-3、BK15/BF15 和松下 MSMF042L1U2M 400 W 直连方案，作为三维装配的基准。按 30 kg 总移动质量、250 mm/s、2.5 m/s² 和下述阻力假设计算，工况峰值 <strong>0.435 N·m</strong>，循环等效 <strong>0.122 N·m</strong>，负载惯量比 <strong>6.94</strong>。四个候选组合均满足此次所列初筛项。加粗丝杠可减少约 0.74 μm 的远端轴向受载位移，却会增加约 51% 的加速峰值转矩，且不会降低自由热伸长。</p>
+<p><strong>设计放行状态</strong>　仅用于方案比较。驱动器参数、联轴器限扭与夹持、轴向间隙、支承游动量和整机定位精度仍需实物验证。计算基于自拟工况与厂商资料。本报告中的 AX-500 未在现场测量。</p>
+<p><a href="../selection.json">全部输入与结果</a>　·　<a href="../选型对比.csv">四组方案及四个反例</a>　·　<a href="../selection.py">计算源码</a>　·　<a href="../test_selection.py">独立复核</a></p>
+<p><a href="../index.html">三维总装</a>　·　<a href="#c2">轴端和联轴器接口</a>　·　<a href="#c3">导轨选型、偏载与装配</a></p>
+<h2>1　从工作要求推到传动布置</h2>
+<p>机器人或半导体检测设备中的水平轴，需要在工位之间快速搬动夹具，再停下采样。滚珠丝杠把电机回转转换为轴向推力，两根导轨约束其余自由度并承载偏心力矩。电机端固定座承担轴向反力，另一端提供径向支承。实际设计要给伸长留出游动方式，不能只凭零件名称认定装配后一定能自由伸长。</p>
+<table>
+<thead>
+<tr>
+<th>输入</th>
+<th style="text-align: right;">取值</th>
+<th>来源和适用条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>台面中心行程</td>
+<td style="text-align: right;">X 从 −250 到 +250 mm</td>
+<td>本项目设定，单程 500 mm</td>
+</tr>
+<tr>
+<td>速度、加速度</td>
+<td style="text-align: right;">250 mm/s、2.5 m/s²</td>
+<td>对称梯形速度，暂不建模加加速度和伺服跟随</td>
+</tr>
+<tr>
+<td>每端停留</td>
+<td style="text-align: right;">0.5 s</td>
+<td>设定的采样时间，稳定时间尚未实测</td>
+</tr>
+<tr>
+<td>总移动质量</td>
+<td style="text-align: right;">30 kg</td>
+<td>含滑块、台面、螺母座、工装和被测件的设计上限，不能再额外加载 30 kg</td>
+</tr>
+<tr>
+<td>导轨与滑块中心距</td>
+<td style="text-align: right;">横向 180、纵向 140 mm</td>
+<td>对应双轨四滑块布置，反力另见 <a href="../guide.py">guide.py</a></td>
+</tr>
+<tr>
+<td>支承中心</td>
+<td style="text-align: right;">固定端 −350、支承端 +350 mm</td>
+<td>轴线 Y=0、Z=40 mm，支承跨距 700 mm</td>
+</tr>
+<tr>
+<td>受力长度与总长</td>
+<td style="text-align: right;">最长 600、总长 800 mm</td>
+<td>取螺母中心至固定轴承中心的最大距离。整根轴长仅用于近似转动惯量</td>
+</tr>
+<tr>
+<td>直线阻力</td>
+<td style="text-align: right;">20 N</td>
+<td>沿运动反向，等效作用于 Y=0、Z=57 mm。含导向副和拖链等，待测</td>
+</tr>
+<tr>
+<td>传动效率</td>
+<td style="text-align: right;">正驱、反驱各 0.90</td>
+<td>情景假设。另以 0.05 N·m 计附加旋转阻力，不据此认定螺母已预紧</td>
+</tr>
+<tr>
+<td>支承、连接座刚度</td>
+<td style="text-align: right;">120、80 N/μm</td>
+<td>接口敏感性假设，未得到安装状态下的试验值</td>
+</tr>
+<tr>
+<td>温差及预算</td>
+<td style="text-align: right;">+3 K、20 μm</td>
+<td>全行程两端相对热漂移的内部筛查预算，无整机验收含义</td>
+</tr>
+</tbody>
+</table>
+<h2>2　零件数据与交叉比较</h2>
+<p>THK 保持器式单螺母 SDA-V 与满球式 SDA-VZ 的承载和刚度列不同。下表只取前者。1 kN = 1,000 N。</p>
+<table>
+<thead>
+<tr>
+<th>型号</th>
+<th style="text-align: right;">公称径 × 导程 mm</th>
+<th style="text-align: right;">球心径 / 谷径 mm</th>
+<th style="text-align: right;">额定动 / 静载 kN</th>
+<th style="text-align: right;">目录刚度 N/μm</th>
+<th style="text-align: right;">每 mm 惯量 kg·m²/mm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SDA2010V-3</td>
+<td style="text-align: right;">20 × 10</td>
+<td style="text-align: right;">20.75 / 17.1</td>
+<td style="text-align: right;">11.6 / 17.7</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">1.23×10⁻⁷</td>
+</tr>
+<tr>
+<td>SDA2510V-3</td>
+<td style="text-align: right;">25 × 10</td>
+<td style="text-align: right;">25.75 / 22.1</td>
+<td style="text-align: right;">12.8 / 22.0</td>
+<td style="text-align: right;">237</td>
+<td style="text-align: right;">3.01×10⁻⁷</td>
+</tr>
+</tbody>
+</table>
+<p>来源为 <a href="https://tech.thk.com/upload/catalog_claim/pdf/393e_sda_v.pdf#page=10">THK 393E 第10–11页及第15页</a>。该旧目录链接可能因地区失效，可用 <a href="https://m.samwonthk.com/download/393-1_SDA-V.pdf#page=6">SAMICK THK 393-1 第6–7页</a> 查两款的直径、负荷和刚度，用 <a href="https://www.thk.com/sites/default/files/EMO2023%20Mobile%20Guidebook.pdf#page=65">THK 官方展会手册第65页</a> 交叉核对额定载荷和螺母尺寸。Ø25 对照方案需复核 BK17/BF17 和整套安装接口，不可直接装在现有 Ø20 轴座上。</p>
+<table>
+<thead>
+<tr>
+<th>200 V 无抱闸电机</th>
+<th style="text-align: right;">额定 / 瞬时峰值 N·m</th>
+<th style="text-align: right;">额定 / 最高 r/min</th>
+<th style="text-align: right;">转子惯量 kg·m²</th>
+<th style="text-align: right;">厂商建议负载惯量比上限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://industry.panasonic.com/ap/en/products/motor/fa-motor/ac-servo/number/msmf042l1u2m">MSMF042L1U2M，400 W</a></td>
+<td style="text-align: right;">1.27 / 3.82</td>
+<td style="text-align: right;">3,000 / 6,000</td>
+<td style="text-align: right;">2.7×10⁻⁵</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td><a href="https://industry.panasonic.com/ap/en/products/motor/fa-motor/ac-servo/number/msmf082l1u2m">MSMF082L1U2M，750 W</a></td>
+<td style="text-align: right;">2.39 / 7.16</td>
+<td style="text-align: right;">3,000 / 6,000</td>
+<td style="text-align: right;">9.6×10⁻⁵</td>
+<td style="text-align: right;">20</td>
+</tr>
+</tbody>
+</table>
+<p>基准配 <a href="https://static.nbk1560.com/en/products/coupling/couplicon/disc_type/MDS/MDS-40C/MDS-40C-12-14/">NBK MDS-40C-12-14 单膜片夹紧式联轴器</a>。两轴孔 Ø12/14 mm，外径 40、总长 33 mm，常用转矩 3.5 N·m，最高 15,000 r/min，静态扭转刚度 2,600 N·m/rad。目录的惯量 1.3×10⁻⁵ kg·m² 按最大孔径标示，作为近似输入。其余三组仅固定相同惯量进行对比，各自的轴孔与夹持结构仍需另选。</p>
+<table>
+<thead>
+<tr>
+<th>丝杠 / 电机</th>
+<th style="text-align: right;">工况峰值 N·m</th>
+<th style="text-align: right;">循环等效 N·m</th>
+<th style="text-align: right;">惯量比</th>
+<th style="text-align: right;">轴向刚度 N/μm</th>
+<th style="text-align: right;">95 N 远端位移 μm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ø20 / 400 W</strong></td>
+<td style="text-align: right;"><strong>0.435</strong></td>
+<td style="text-align: right;"><strong>0.122</strong></td>
+<td style="text-align: right;"><strong>6.94</strong></td>
+<td style="text-align: right;"><strong>18.43</strong></td>
+<td style="text-align: right;"><strong>5.16</strong></td>
+</tr>
+<tr>
+<td>Ø20 / 750 W</td>
+<td style="text-align: right;">0.544</td>
+<td style="text-align: right;">0.147</td>
+<td style="text-align: right;">1.95</td>
+<td style="text-align: right;">18.43</td>
+<td style="text-align: right;">5.16</td>
+</tr>
+<tr>
+<td>Ø25 / 400 W</td>
+<td style="text-align: right;">0.659</td>
+<td style="text-align: right;">0.175</td>
+<td style="text-align: right;">12.21</td>
+<td style="text-align: right;">21.49</td>
+<td style="text-align: right;">4.42</td>
+</tr>
+<tr>
+<td>Ø25 / 750 W</td>
+<td style="text-align: right;">0.767</td>
+<td style="text-align: right;">0.202</td>
+<td style="text-align: right;">3.44</td>
+<td style="text-align: right;">21.49</td>
+<td style="text-align: right;">4.42</td>
+</tr>
+</tbody>
+</table>
+<p>750 W 的转子惯量较大，能降低负载与转子的惯量比，同时也会增加加速自身所需的转矩。若调试发现负载变化大、整定困难，再比较控制带宽和稳定时间。仅凭功率余量无法推断定位表现。</p>
+<h2>3　复算一个完整往返</h2>
+<p>以当前单程的运动方向为正。速度 v=0.25 m/s，加速度 a=2.5 m/s²，单程距离 S=0.5 m，导程 p=0.010 m/rev。等效半径 r=p/(2π)=0.00159155 m/rad。</p>
+<ol>
+<li>加速时间 v/a=0.1 s，每段加减速走 12.5 mm。余下 475 mm 匀速走 1.9 s。单程 2.1 s，往返加两次停留共 5.2 s。忽略稳态等待以外的额外停顿。</li>
+<li>电机直连每转前进 10 mm，单程 50 转。峰值转速 60v/p=1,500 r/min，角速度 157.08 rad/s，角加速度 a/r=1,570.80 rad/s²。</li>
+<li>加速推力 ma+20=95 N，匀速推力 20 N，减速所需推力 −55 N。按对称阻力建模，回程坐标反号，转矩绝对值与前程相同。</li>
+<li>负载惯量 Jₗ=J丝杠+J联轴器+mr²。基准全长近似 J丝杠=800×1.23×10⁻⁷=9.84×10⁻⁵ kg·m²，平移折算 mr²=7.599×10⁻⁵ kg·m²，Jₗ=1.874×10⁻⁴ kg·m²。除以电机转子惯量得 6.94。</li>
+</ol>
+<h3>转矩与能量</h3>
+<p>令 J旋=J丝杠+J联轴器+J转子。带符号加速度记作 aᵢ，轴向力 Fᵢ=maᵢ+20。电机转矩为 J旋·aᵢ/r + 0.05 + T直线。正驱时 T直线=Fᵢr/η，反驱时 T直线=Fᵢr·η反。反驱只有部分机械功传回驱动端。直线惯性已经计入 Fᵢ，不能再把 mr² 加进 J旋。</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th style="text-align: right;">时间 s</th>
+<th style="text-align: right;">转矩 N·m</th>
+<th style="text-align: right;">阶段边界机械功率 W</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>加速</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">+0.43540</td>
+<td style="text-align: right;">末端 +68.39</td>
+</tr>
+<tr>
+<td>匀速</td>
+<td style="text-align: right;">1.9</td>
+<td style="text-align: right;">+0.08537</td>
+<td style="text-align: right;">+13.41</td>
+</tr>
+<tr>
+<td>减速</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">−0.24618</td>
+<td style="text-align: right;">起点 −38.67</td>
+</tr>
+<tr>
+<td>每端停留</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">按水平静止、无外加轴向力假设</td>
+</tr>
+</tbody>
+</table>
+<p>循环等效转矩为 √[2×(0.1T加² + 1.9T匀² + 0.1T减²)/5.2] = <strong>0.12226 N·m</strong>。峰值和等效值分别与电机瞬时上限和额定值比较。当前转速低于额定转速，超额定转速一律转入扭速曲线复核。机械功率是 Tω，不能直接换算成电源容量。</p>
+<p>满速时平移与旋转动能合计 2.645 J。减速段按线性降速积分，电机轴单次吸收约 1.933 J。母线回馈、制动电阻、停机冲击和实际再生容量要按最终驱动器手册另核。计算框架参考 <a href="https://www.thk.com/us/en/products/ball_screw/selection/0013/">THK 转矩与惯性</a> 和 <a href="https://www.thk.com/us/en/products/ball_screw/selection/0014/">THK 电机初选与等效转矩式54</a>。</p>
+<h3>联轴器实际限制</h3>
+<p>工况电机峰值 0.435 N·m 低于联轴器常用转矩。但电机可输出的瞬时峰值 3.82 N·m 高于 3.5 N·m。两者不是同一额定工况，不能由此直接判定损坏，也不能假定堵转安全。装机前须复核驱动器限扭、急停瞬态和实际孔径的夹持防滑能力，无法满足则换用更高转矩型号。电机为带键槽轴，标准圆孔夹紧方案需确认去键后夹持、轴径公差与开槽方向。偏心 0.02 mm、偏角 0.7° 和轴向偏移 ±0.2 mm 是单项目录值，不能同时用满。</p>
+<p>以工况电机峰值做保守量级核对，膜片扭角折算位移约为 (0.4354/2600)×10000/(2π)=0.267 μm。该值不包含松动或打滑，不并入下节的纯轴向串联刚度。</p>
+<h2>4　为什么 500、600、700、800 mm 不能混用</h2>
+<p>500 mm 是行程，600 mm 是最远螺母中心至固定支承中心，700 mm 是轴承跨距，800 mm 是轴的总长。本方案按支承中心近似安装基准。定制轴端出图前应按实际支承作用平面重算。</p>
+<table>
+<thead>
+<tr>
+<th>校核项</th>
+<th>固定–支承条件下的计算</th>
+<th style="text-align: right;">Ø20 基准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>临界转速折减值</td>
+<td>15.1×10⁷ d₁/Lᵦ²，d₁=17.1，Lᵦ=700，单位 mm</td>
+<td style="text-align: right;">5,269.6 r/min</td>
+</tr>
+<tr>
+<td>滚珠循环 DN 上限</td>
+<td>180,000 / 球心径 20.75</td>
+<td style="text-align: right;">8,674.7 r/min</td>
+</tr>
+<tr>
+<td>目录绝对上限</td>
+<td>取上述值和 5,000、6,000、15,000 r/min 中较小值</td>
+<td style="text-align: right;">5,000 r/min</td>
+</tr>
+<tr>
+<td>屈曲载荷折减值</td>
+<td>10⁵ d₁⁴/Lₐ²，Lₐ=600 mm</td>
+<td style="text-align: right;">23,751 N</td>
+</tr>
+<tr>
+<td>谷径截面许用轴向力</td>
+<td>147×πd₁²/4，许用应力 147 MPa</td>
+<td style="text-align: right;">33,760 N</td>
+</tr>
+<tr>
+<td>螺母静安全系数</td>
+<td>C₀ₐ / 95 = 17,700 / 95，内部筛查下限 3</td>
+<td style="text-align: right;">186.3</td>
+</tr>
+</tbody>
+</table>
+<p>转速公式的 0.8 和屈曲公式的 0.5 折减已包含在目录简式中。大静载余量只能说明在给定轴向载荷模型下这两项不主导选型，不能代替支座寿命、轴肩应力集中、疲劳或碰撞校核。计算来源为 <a href="https://www.thk.com/us/en/products/ball_screw/selection/0005/">THK 支承布置</a>、<a href="https://www.thk.com/us/en/products/ball_screw/selection/0006/">轴向载荷式5–6</a>、<a href="https://www.thk.com/us/en/products/ball_screw/selection/0007/">转速式7</a> 和 <a href="https://www.thk.com/eu/en/news/products/article-24092026-1.html">THK 2026 年 9 月 SDA-V 系列 DN 修订公告</a>。</p>
+<p><strong>把三维几何代回去。</strong> D01 图中的公称滚道段为 681.5 mm，Ø15 两轴颈合计 65 mm，Ø12 轴端 53.5 mm。滚道段沿用目录每毫米惯量，光轴段按密度 7,850 kg/m³ 的实心圆柱 J=ρπD⁴L/32 估算，D、L 用 m。阶梯轴估计 J=8.72×10⁻⁵ kg·m²，峰值约 0.418 N·m。主表保留全长目录法作较高的惯量估计。固定轴承中心至左轴肩的 13.5 mm 如按 Ø15 修正，额外轴向位移约 0.008 μm。临界转速只估算支承之间的跨段。实际沟槽、加长轴端的悬伸振动、联轴器偏载及支承柔度仍需细化。</p>
+<h2>5　刚度和热伸长的取舍</h2>
+<p>在远端假定承受 95 N，检查偏保守的载荷包络。实际运动时最大推力和最远位置未必同时出现。以下数值不能直接当成停稳后的定位误差。</p>
+<table>
+<thead>
+<tr>
+<th>串联元件</th>
+<th>计算或假设</th>
+<th style="text-align: right;">刚度 N/μm</th>
+<th style="text-align: right;">位移 μm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>轴</td>
+<td>E=206,000 N/mm²，K=Eπd₁²/(4Lₐ×1000)</td>
+<td style="text-align: right;">78.85</td>
+<td style="text-align: right;">1.205</td>
+</tr>
+<tr>
+<td>螺母</td>
+<td>无预紧近似，K=0.8×200×[95/(0.3×11600)]^(1/3)</td>
+<td style="text-align: right;">48.18</td>
+<td style="text-align: right;">1.972</td>
+</tr>
+<tr>
+<td>固定侧轴承组</td>
+<td>待测输入</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">0.792</td>
+</tr>
+<tr>
+<td>螺母连接座及安装界面</td>
+<td>待测输入</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">1.188</td>
+</tr>
+</tbody>
+</table>
+<p>按 1/K总=Σ(1/Kᵢ) 得 18.43 N/μm，95/K总=5.156 μm。各项先按未舍入值相加。SDA-V 目录刚度对应 0.3 Ca 轴向载荷，低载下应修正，另乘经验系数 0.8。该估算仅对已消除游隙、接触受载状态有意义。若改为预紧螺母，应采用预紧型号的曲线并重估驱动转矩和发热。参考 <a href="https://www.thk.com/us/en/products/ball_screw/selection/0011/">THK 刚度式36–42</a>。</p>
+<ul>
+<li>把安装界面刚度由 80 降到 40 N/μm，受载位移增至 6.34 μm。增至 160 N/μm 时降到 4.56 μm。装配刚度的影响与加粗丝杠相近，值得先做加载试验。</li>
+<li>若拖链和导向阻力达 80 N，旋转阻力达 0.15 N·m，等效转矩增至 0.279 N·m。首轮测量应记录空载、带载和正反向匀速电流。</li>
+<li>按 <a href="https://www.thk.com/us/en/products/ball_screw/selection/0012/">THK 热伸长式43</a> 的 12×10⁻⁶/K，500 mm 两端相对自由伸长约 6 μm/K，温差 3 K 时为 18 μm。若内部单项预算为 20 μm，可容许的均匀温差约 3.33 K。按固定端至最远点的 600 mm 基准则为 21.6 μm，两种参考长度的结果不能混用。</li>
+<li>未纳入丝杠导程偏差、换向间隙、阿贝误差、导轨姿态、传感器不确定度及控制器跟随误差。热伸长与峰值受载位移对应不同工况，不按两者之和承诺精度。</li>
+</ul>
+<h2>6　用反例检查边界</h2>
+<p>以下均为离线假设，只改变表中输入，不向设备发出指令。每行只解释模型能够判断的失败项。</p>
+<table>
+<thead>
+<tr>
+<th>单项改动</th>
+<th>得到的结果</th>
+<th>设计处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>速度指令 900 mm/s</td>
+<td>5,400 r/min，超过丝杠 5,000，且超出电机额定速度段</td>
+<td>拒绝该轨迹，复核导程、加速度、扭速曲线和停止距离</td>
+</tr>
+<tr>
+<td>全程阻力 1,200 N</td>
+<td>峰值 2.522 N·m 未超电机瞬时值，等效 1.954 N·m 已超额定 1.27</td>
+<td>按长期过载拒绝。检查导轨、对中和拖链，不用提高电流掩盖阻滞</td>
+</tr>
+<tr>
+<td>移动质量 300 kg</td>
+<td>惯量比 32.27 超过建议值 30</td>
+<td>超出本平台设计边界，重新评估支承、台面、驱动和整定</td>
+</tr>
+<tr>
+<td>全程温差 8 K</td>
+<td>自由伸长 48 μm，超过内部单项预算 20 μm</td>
+<td>停止作出精度承诺，核温度场和独立位移基准</td>
+</tr>
+</tbody>
+</table>
+<p>另以 1,800 N 阻力做边界测试，工况电机峰值约 3.583 N·m，低于电机瞬时上限但超过联轴器常用转矩。本项目按保守筛查拒绝。</p>
+<h2>7　复跑与下一步实物验收</h2>
+<p>在解压目录打开 PowerShell，使用 Python 3.10 或以上，仅依赖标准库。第一条重新生成 JSON 和 UTF-8 CSV，第二条只读复核。</p>
+<pre><code class="language-powershell">py -3 -B -X utf8 selection.py
+py -3 -B -X utf8 -m unittest -v test_selection
+</code></pre>
+<p>预期前四行显示“限定项通过”，后四行分别提示超速、等效转矩、惯量比和热伸长问题。9 项测试应全部通过。测试通过 1 ms 网格对平移与旋转动能、摩擦功和反驱损耗独立积分，再复算峰值、等效转矩与单次制动吸收能量。SI 制梁公式另算折减临界转速约 5,265 r/min、屈曲载荷约 23,704 N，与目录近似系数法差异均小于 0.3%。出现差异先核对 mm 与 m、半径与直径、每毫米惯量和两次停留时长，再确认 JSON、CSV 是否由同一版脚本生成。</p>
+<p>装机前按实际夹持方式、额定扭矩和驱动器限制关闭联轴器问题。确认游动端热伸长路径、润滑、线缆行程和硬限位。装机后先测双向低速拖动力，核对台面载荷与安装刚度，再用独立位置测量、时间戳和温度记录完成冷机、热稳及多次热循环的双向定位复验。任何通过结论均需事先确定验收允差和测量不确定度。</p>
+<p>资料核对日期为 2026-12-27。此处是 AI 辅助设计与可复跑计算记录，未采购元件或验证实物。</p></section><section id="c2"><h1>AX-500 安装接口核对</h1>
+<p><strong>结论。</strong> 20 mm 丝杠、400 W 伺服和单膜片联轴器的名义安装尺寸能接上。两处决定能否转入试制。其一，丝杠两端必须按总长和支承位置定制。其二，电机止口留出的径向间隙已经超过联轴器的单项许用偏心，装入螺钉后仍须独立找正。项目只完成数字装配和选型筛查，尚无供应商签字图、实物装配记录或测量报告。</p>
+<p>核对日期为 2026 年 12 月 27 日。尺寸单位为 mm。沿丝杠由电机指向支承端为 +X，横向为 Y，底板上表面 Z = 0。台板行程中点为 X = 0，丝杠中心线为 Y = 0、Z = 40。本文的“图册”是厂商给出的接口或额定值，“设计”是本方案确定的位置和尺寸，“待核”须在采购、加工或通电前另行确认。</p>
+<p><a href="../cad/AX500.step">三维装配 STEP</a> · <a href="../cad/BOM.csv">装配明细</a> · <a href="../build_cad.py">几何生成程序</a> · <a href="../selection.json">选型原始输出</a></p>
+<h2>1　先读传力路线</h2>
+<p>电机转矩经夹紧轮毂、膜片、丝杠左端和滚道传到螺母。螺母座固定在台板下方，由导轨约束转动，螺母随台板平移。固定侧的角接触轴承承担双向轴向反力，另一端提供径向支承。支承端还须允许设计所需的热位移。两根导轨上的四个滑块承受台板、工装的重力和偏心力矩。台板的重量不能直接当作水平丝杠的轴向推力。</p>
+<p>当丝杠转速达到 1,500 r/min，10 mm 导程对应 250 mm/s。500 mm 全行程需要转 50 圈。这个比例可用于核对仿真方向和圈数，无法单独保证实际定位精度。</p>
+<h2>2　固定端与支承端</h2>
+<p>图册依据为 THK <a href="https://www.thk.com/us/en/products/ball_screw/support_unit/ek_bk_fk/bk/">BK 供货说明</a>、<a href="https://www.thk.com/us/en/products/ball_screw/support_unit/ef_bf_ff/bf/">BF 供货说明</a>，以及 THK 图册的 <a href="https://www.thk.pl/dopobrania/bnf.pdf#page=188">BK15 剖面 k-284</a> 与 <a href="https://www.thk.pl/dopobrania/bnf.pdf#page=192">BF15 剖面 k-292</a>。后两处采用同一图册的公开镜像。旧版图册用于方案尺寸，采购须复核当前版本。</p>
+<table>
+<thead>
+<tr>
+<th>核对项</th>
+<th>固定端 S01 / BK15</th>
+<th>支承端 S02 / BF15</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>轴承类型</td>
+<td>预紧角接触轴承组</td>
+<td>深沟球轴承，6002ZZ，C15 挡圈</td>
+</tr>
+<tr>
+<td>图册主体长 × 宽 × 高</td>
+<td>27 × 70 × 48</td>
+<td>20 × 70 × 48</td>
+</tr>
+<tr>
+<td>图册中心高、肩高、上部宽</td>
+<td>28、38、40</td>
+<td>28、38、40</td>
+</tr>
+<tr>
+<td>设计主体 X 范围</td>
+<td>−363.5 至 −336.5</td>
+<td>340 至 360</td>
+</tr>
+<tr>
+<td>设计底脚孔 X</td>
+<td>−357.5、−342.5</td>
+<td>350</td>
+</tr>
+<tr>
+<td>设计底脚孔 Y</td>
+<td>±27，共 4 孔</td>
+<td>±27，共 2 孔</td>
+</tr>
+<tr>
+<td>竖向孔</td>
+<td>Ø6.6，沉孔 Ø11 深 6.5</td>
+<td>Ø6.6，沉孔 Ø11 深 6.5</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>高度链。</strong> S21、S22 垫板各厚 12。座体底面 Z = 12，轴心高 12 + 28 = 40，顶部 Z = 60，距台板底面 Z = 72 尚有 12。两座中心间距 700 是支承布置的参考跨距。等效轴承环与座体中心不必重合，量产校核应采用厂家实际受力中心。</li>
+<li><strong>螺钉长度。</strong> F05 采用 M6×60，从沉孔底面至基板的距离为 38 − 6.5 + 12 = 43.5，因此名义伸入基板 16.5。B01 的 20 深名义孔只余 3.5。还须核对螺钉长度公差、牙底、钻尖、有效螺纹及铝基板的抗拔能力。目录另有横向孔，模型采用自上而下的安装方式，省略横向孔。</li>
+<li><strong>受力边界。</strong> S11、S12 用等效环表示轴承。S03 合并压盖附近的锁紧接口，S04 示意止动。等效外形不提供轴承配合、内部游隙或锁紧力。实装不能把两端都当作轴向固支，也不能用挡圈槽位置代替浮动量校核。</li>
+</ul>
+<h2>3　为什么要定制 800 长的丝杠</h2>
+<p>依据 THK <a href="https://www.thk.pl/dopobrania/bnf.pdf#page=201">J 型固定端 k-306</a> 和 <a href="https://www.thk.pl/dopobrania/bnf.pdf#page=202">K 型支承端 k-308</a>。保持中间轴段和两支承位置不动，若把两端都按标准尺寸拼接，总长仅 20 + 40 + 681.5 + 13 = <strong>754.5</strong>，相对设计缺 45.5。因此 D01 是按厂家尺寸设计的定制轴，不能直接按标准 J1/K 采购。</p>
+<table>
+<thead>
+<tr>
+<th>D01 轴段</th>
+<th>图册参照</th>
+<th>设计 X 范围</th>
+<th>长度及处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>联轴器夹持段</td>
+<td>Ø12 h7，长 20</td>
+<td>−430 至 −376.5</td>
+<td>53.5，加长 33.5</td>
+</tr>
+<tr>
+<td>固定侧轴颈</td>
+<td>Ø15 h7，长 40，M15×1 有效标称段长 12</td>
+<td>−376.5 至 −336.5</td>
+<td>40，外端螺纹在 STEP 中简化为光轴</td>
+</tr>
+<tr>
+<td>滚道段</td>
+<td>公称 Ø20，导程 10</td>
+<td>−336.5 至 345</td>
+<td>681.5，长度自定</td>
+</tr>
+<tr>
+<td>支承侧轴颈</td>
+<td>Ø15 h7，长 13</td>
+<td>345 至 370</td>
+<td>25，加长 12，保留槽对肩位置</td>
+</tr>
+<tr>
+<td>支承侧止动槽</td>
+<td>槽底 Ø14.3，距肩 10.15，宽 1.15</td>
+<td>355.15 至 356.30</td>
+<td>在支承侧轴颈内，不重复累加</td>
+</tr>
+</tbody>
+</table>
+<p><strong>检验切入点。</strong> 53.5 + 40 + 681.5 + 25 = 800。S04 的槽保留在靠肩位置，不能随右端伸长而右移 12。定制前还要确认滚道有效区和退刀区、轴肩垂直度、固定侧锁母牙长、圆角与轴承倒角、右侧装入路径及弹性挡圈工具空间。CAD 中的光圆滚道、锁紧件和挡圈不能作加工详图。加长的 Ø12 段还应核对悬伸、径向跳动和联轴器质量对临界转速的影响，跨内简支模型并未覆盖这一段。</p>
+<h2>4　螺母与移动台</h2>
+<p>依据 <a href="https://m.samwonthk.com/download/393-1_SDA-V.pdf#page=6">SAMICK-THK 393-1 图册第 6–7 页</a>，SDA2010V-3 是同一行跨页对照。采用无 Z 后缀的保持器版本。法兰朝固定端。</p>
+<ul>
+<li><strong>N01 图册尺寸。</strong> 全长 40，法兰外径 58、厚 10，左右削边后宽 44，六孔 Ø6.6，节圆 Ø47，螺母质量 0.25 kg。轴颈定位段 Ø36 g6 长 10，其后主体略收小。模型把法兰后 30 长的主体统一按 Ø36 外廓表示。润滑口 M6，按正视图相对竖线偏转 22.5°，模型没有油嘴和管线。</li>
+<li><strong>孔位不能六等分。</strong> 以螺母中心为原点，在 Y、Z 局部平面上有两孔 (0, ±23.5)，其余四孔为 (±16.617, ±16.617)。验证式为 23.5/√2 = 16.617。等分 60° 会使螺钉与削边位置冲突。</li>
+<li><strong>N02 设计尺寸。</strong> 40 × 68 × 62，台板底面至轴心 32，名义孔 Ø36.2。孔与螺母定位段名义单边余量 0.1，专供调心。装配须借助定位工具和量表找正再紧固，量产还要核定夹紧摩擦、销孔或其他重复定位措施。螺母法兰最高点 Z = 69，距台板底面仅 3，须核油嘴接入方向及扳手空间。</li>
+<li><strong>行程端部。</strong> X = −250 时，法兰左侧螺钉头最外端约 X = −276，距固定座右端 60.5。X = +250 时，螺母座右端 X = 280，距 BF15 左端 60。两值为轴向投影间距，未计线缆、油管、护罩和超程制动。</li>
+<li><strong>台板孔位修订。</strong> 若中间工装 M8 孔在 (0, ±36)，到 F04 沉孔 (−2, ±26) 的名义净壁只剩 √(2² + 10²) − 4 − 5.5 = 0.70。T01 工装孔排移至 Y = ±42 后，相同两孔的净壁增至 √(2² + 16²) − 4 − 5.5 = 6.62。这是几何改进，还须按实际装夹预紧力核查局部强度。</li>
+</ul>
+<h2>5　电机、联轴器与轴向间隔</h2>
+<p><a href="https://industry.panasonic.com/ap/en/products/motor/fa-motor/ac-servo/number/msmf042l1u2m">松下 MSMF042L1U2M 参数页</a>及<a href="https://industry.panasonic.com/ac/e/motor/fa-motor/ac-servo/figure/gs/msmf042l1m_bnoyld_gs_e.jpg">松下外形图</a>对应 200 V、无抱闸、带油封、带键槽和中心螺纹的 400 W 型号。机身至安装面 99，含输出轴总长 129，质量 1.2 kg。输出轴 Ø14 h6，伸出 30，键宽 5 h9，中心 M5 深 10。M03 为 60 方形法兰，止口 Ø50 h7 伸出 3，4 × Ø4.5 通孔位于 Ø70 节圆的四条对角线上。相对轴线的 Y、Z 偏置各为 ±24.749。M03 厚度和引线外形为模型假设，F08 的实际有效啮合长度须按订货图复核。</p>
+<p><a href="https://www.nbk1560.com/en/products/coupling/couplicon/disc_type/MDS/MDS-40C/MDS-40C-12-14/?SelectedLanguage=en">NBK MDS-40C-12-14 单膜片联轴器</a>的 Ø14 端朝电机，Ø12 端朝丝杠。外径 40，总长 33，两端轴插入参考长度各 14，中间余 5。表列 M4 夹紧螺钉的紧固扭矩为 2.5 N·m，仅适用于该联轴器原配夹紧螺钉。不得将其套用到同为 M4 的电机安装螺钉。</p>
+<table>
+<thead>
+<tr>
+<th>设计核对</th>
+<th>计算结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>电机安装面与轴尖</td>
+<td>X = −465，伸出 30 后到 −435</td>
+</tr>
+<tr>
+<td>电机侧轮毂</td>
+<td>X = −449 至 −435，插入 14</td>
+</tr>
+<tr>
+<td>两轴端面间隔</td>
+<td>−430 − (−435) = 5</td>
+</tr>
+<tr>
+<td>丝杠侧轮毂</td>
+<td>X = −430 至 −416，插入 14</td>
+</tr>
+<tr>
+<td>电机座右面至联轴器左端间隙</td>
+<td>−449 − (−455) = 6</td>
+</tr>
+<tr>
+<td>联轴器右端至固定端锁紧件左端间隙</td>
+<td>−374.5 − (−416) = 41.5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>实装时首先排除两个误判。</strong></p>
+<ol>
+<li><strong>夹紧孔与带键轴。</strong> 松下本型号有键槽。D02 采用光圆夹紧孔，M04 模型没有画出键槽和轴端螺纹。不得把凸键直接推入光孔。若采用无凸键夹紧方案，必须按 <a href="https://www.nbk1560.com/images/en-US/product/contents/toritsuke_coupling_NBK/toritsuke_coupling_NBK_1.pdf#page=1">NBK 安装说明的 MDS 示意图</a> 将槽避开夹缝和螺栓沉孔，并确认轮毂夹持力、键槽方向和防滑扭矩。也可重新核对圆轴电机或定制轮毂，改型后需复算相关接口。</li>
+<li><strong>限扭与峰值。</strong> NBK 给出额定 3.5 N·m、最高 15,000 r/min，按最大孔径给出惯量 1.3×10⁻⁵ kg·m²。该惯量用于初筛。方案的 1,500 r/min 和计算加速峰值约 0.435 N·m 在目录额定值内。电机瞬时峰值 3.82 N·m 高于联轴器额定值，电机峰值与联轴器瞬时许用值口径不同。堵转、急停或参数故障时的传递转矩没有实测，不能宣称全工况合格。应向厂家确认短时承载与防滑限制，验证驱动限扭和停机路径，必要时更换更大规格并复算惯量、轴段、干涉和夹持。</li>
+</ol>
+<h3>一个装上也可能不合格的反例</h3>
+<p>M01 止口孔按 Ø50.05 设计，电机止口名义 Ø50。即便不计制造偏差，单侧可偏移 (50.05 − 50)/2 = <strong>0.025 mm</strong>。若安装时恰好靠向一侧，可能偏心 25 μm，已超过 NBK 的单项许用偏心 <strong>20 μm</strong>。因此止口配合和孔对齐都不能取代轴线校准。</p>
+<p>NBK 还列出单项角偏 0.7°、轴向位移 ±0.2 mm。按照<a href="https://www.nbk1560.com/en/resources/coupling/article/couplicon-maintenance/">安装与找正规则</a>，发生两种或更多偏差时，各许用值需减半。此时偏心限值降至 10 μm。目录另建议为热漂和磨损保留余量，工作偏差控制在许用值的三分之一以下。这里没有把目录极限作为设备定位公差。千分表总跳动不可直接当作两轴中心偏心，必须结合测量方式、测点间距、表架挠度与轴面圆度换算。</p>
+<h2>6　加长轴端的扭转量级</h2>
+<p>以 <a href="../selection.json">selection.json</a> 中 20-400 方案的电机加速峰值 0.435395 N·m 为等效输入，估算远端的瞬时弹性位移量级。假定全长传递同一转矩，钢材剪切模量取 79,000 N/mm² 作为设计假设，滚道段用谷径 17.1 的实心圆杆近似。未扣除电机自身加速转矩，未计算键槽和退刀槽局部柔度，不能据此给出保证上限。</p>
+<p>对实心圆段，极惯性矩 J = πd⁴/32，扭转刚度 K = GJ/(1,000L)，单位 N·m/rad。各段共同转矩 T 下的等效轴向位移为 1,000 × 导程 × T/(2πK)，单位 μm。右侧支承轴段不在电机至螺母的传扭路径中。</p>
+<table>
+<thead>
+<tr>
+<th>部位</th>
+<th style="text-align: right;">计算长度 mm</th>
+<th style="text-align: right;">扭转刚度 N·m/rad</th>
+<th style="text-align: right;">等效位移 μm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ø12 联接段</td>
+<td style="text-align: right;">53.5</td>
+<td style="text-align: right;">3,006</td>
+<td style="text-align: right;">0.231</td>
+</tr>
+<tr>
+<td>Ø15 固定侧</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">9,816</td>
+<td style="text-align: right;">0.071</td>
+</tr>
+<tr>
+<td>螺母中心在 X = 250 时的滚道段</td>
+<td style="text-align: right;">586.5</td>
+<td style="text-align: right;">1,131</td>
+<td style="text-align: right;">0.613</td>
+</tr>
+<tr>
+<td>D02 联轴器</td>
+<td style="text-align: right;">采用 NBK 静态扭转刚度</td>
+<td style="text-align: right;">2,600</td>
+<td style="text-align: right;">0.267</td>
+</tr>
+</tbody>
+</table>
+<p>按未舍入值相加，四项约 <strong>1.18 μm</strong>。这个值是特定转矩下的弹性传动效应。停止并卸载后转矩改变，位移也会改变。它不等于台板重复定位精度，也不代表实测回差。若定位要求进入微米量级，应比较电机编码器和台板独立光栅尺在加速、匀速、换向、稳定停留时的差异。</p>
+<h2>7　从方案转入样机前的检查</h2>
+<table>
+<thead>
+<tr>
+<th>工序</th>
+<th>复核动作</th>
+<th>仍需取得的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>供应商审图</td>
+<td>核 J/K 端部改长、轴肩、退刀、键槽、润滑口、滚道有效长度</td>
+<td>订货图、轴端公差、配合及预紧说明</td>
+</tr>
+<tr>
+<td>基准建立</td>
+<td>先校底板与两导轨，再用量棒或芯轴复核两座和台板下的螺母孔</td>
+<td>平面度、平行度、等高差和安装后实测记录</td>
+</tr>
+<tr>
+<td>支承与螺母</td>
+<td>核固定端锁紧和支承端热位移余量，按厂家流程调整螺母座，记录全行程阻力</td>
+<td>起动转矩、空载转矩随位置曲线与温度</td>
+</tr>
+<tr>
+<td>电机找正</td>
+<td>检查键槽方位、两端轴插入长度、偏心、偏角、轴向间隔以及拧紧后的变化</td>
+<td>找正报告、夹持力确认、限扭与急停计算</td>
+</tr>
+<tr>
+<td>系统验收</td>
+<td>在防护、机械止挡和独立限位方案审查通过后，分阶段验证低速、额定工况与热循环</td>
+<td>行程、重复定位、双向误差、停机距离、温升和不确定度</td>
+</tr>
+</tbody>
+</table>
+<p>模型中 P01、P02 只表示端位检测几何。完整的防夹防护、硬限位和安全回路仍需单独设计。任何一项未确认，都不能依据本页直接加工投产或批准设备运行。</p></section><section id="c3"><h1>AX-500 双导轨与偏载校核</h1>
+<p><strong>结论</strong>　保留 780 mm 双轨、四块方案作为装配候选。30 kg 设计工况下，相比重心居中，偏心使最重滑块的合成载荷从 106.91 N 增至 181.83 N。反向起步时左后角有 24.02 N 反向竖直反力。应先核对载荷位置、滑块连接和轨道装配，再考虑是否加大导轨。尚未装配或测量实物。</p>
+<h2>1　真实设备如何承载</h2>
+<p>两根固定导轨约束台板侧向和竖向运动，四个循环滚珠滑块跟着台板沿 X 移动。丝杠经螺母座施加轴向力。重心偏置和驱动力高度差使台板产生俯仰、滚转和偏航力矩，四块分担的力会随加减速变化。HG 系列径向、反径向与侧向具有相同额定载荷。某块竖向反力变负说明传力方向改变，单凭负号无法判断滑块离轨或松动。<a href="https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf#page=25">HIWIN HG 系列结构说明</a></p>
+<h3>接口与尺寸</h3>
+<p>下表尺寸均为 mm。X、Y 随台板平移，原点位于其中心投影。Z 以平台设计基面为零。轨道端点、轨孔位置使用机座坐标。参考日期为 2026 年 12 月 27 日。</p>
+<table>
+<thead>
+<tr>
+<th>接口</th>
+<th>厂商给定</th>
+<th>本项目设计和推算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.hiwin.de/en/Products/Linear-guideways/Blocks/Ball-guides/Series-HG-QH/HGW-QHW/HGW20CCZ0H/p/5-001114">HGW20CCZ0H 滑块，5-001114</a></td>
+<td>长 77.5，宽 63，从轨底量总高 30，底隙 4.6，每块 0.40 kg</td>
+<td>四块共 1.60 kg，计入 30 kg 移动总量。块中心 X=±70，Y=±90。轨底 Z42，块底最低 Z46.6，台板下表面 Z72</td>
+</tr>
+<tr>
+<td><a href="https://www.hiwin.de/medias/sys_master/hiwinDocumentMedia/hiwinDocumentMedia/h6f/h8b/14718837587998/HIWIN-CATALOGUE-LINEAR-GUIDEWAYS.pdf?attachment=true#page=43">HGR20R 轨道截面与孔距</a></td>
+<td>宽 20，高 17.5，节距 60，允许端距 7 至 53，质量 2.21 kg/m</td>
+<td>两根定长 780，轨中心 Y=±90。每轨 13 孔，X 从 −360 到 +360，两端各 30。固定导轨共约 3.45 kg，不计入移动负载</td>
+</tr>
+<tr>
+<td>轨到底座</td>
+<td>通孔 Ø6，顶部沉孔 Ø9.5 深 8.5</td>
+<td>采用 M5×20 共 26 件，理论进入座体 20−(17.5−8.5)=11</td>
+</tr>
+<tr>
+<td>滑块到台板</td>
+<td>每块 4×M6，X 向孔距 40，Y 向 53</td>
+<td>240×260×22 台板，16 孔分别取 X=±50、±90 与 Y=±63.5、±116.5 全组合。通孔 Ø6.6，沉孔 Ø11 深 6.5，外缘距最近板边 8。M6×25 理论进入滑块 9.5</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://www.hiwin.de/en/Products/Linear-guideways/Profile-rails/Ball-guides/Series-HGR/HGR-R/HGR20R4000H/p/5-001922">HGR20R4000H 母材页</a>给出的是生产长度。订货须注明 780 定长、两端孔距各 30、H 精度级和 Z0 配组，确认实际端距、切断余量和同批配对。按名义包络，左右同行滑块间隙为 140−77.5=62.5。极位滑块外缘距离轨端为 390−250−70−77.5/2=<strong>31.25</strong>。这个值未扣除润滑嘴、特殊密封、机械止挡或制动行程。</p>
+<p><strong>紧固件要复核。</strong> 上述进入量仅为几何量，有效啮合需扣除螺纹入口、退刀和孔底余量。M6 穿出薄法兰时需核查端部避让。材料强度、基座螺纹、头下承压和摩擦状态未冻结，不给实物下发定扭值。<a href="https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf#page=39">HIWIN 目录 G99TE24-2410 表 2-1-25、26</a>按 Iron 栏给出 HG20 轨用 M5×16 为 8.83 N·m、HGW20 块用 M6 为 13.73 N·m。欧洲轨道尺寸表列 M5×20，选用这一长度后仍需核对具体连接。另一本<a href="https://hiwin.com/wp-content/uploads/2026/08/Linear-Guideway-Assembly-Manual-HIWIN-Corp-1.pdf#page=49">安装手册表 12.2</a>按 ISO 4762、12.9 级通用表给出 M5 与 M6 分别 10、18 N·m。三者的适用条件不同，不能套用最大值或把 Iron 栏直接用于铝合金螺纹。</p>
+<p>本项目另有两处可直接检查的接口。</p>
+<ol>
+<li>在当前 B02 垫梁名义 M5 深 19 的孔内，F02 螺钉进入 11 后尚余 8。上表所引的轨道紧固件目录对铝材 M5×16 另列 4.41 N·m。若按铝合金垫梁设计，先确认实际合金、螺纹和螺钉等级，不能直接采用铁基座参数。</li>
+<li>当前 G02 法兰厚 8，F03 伸入 9.5，因此会从简化法兰下表面伸出 1.5。最近的杆部边缘至滑块下部本体侧面名义间隙为 26.5−3−44/2=1.5。不能把伸入的 9.5 全数当成螺纹啮合长度。还要核查真实滑块下轮廓、端盖及螺钉公差。</li>
+</ol>
+<h2>2　计算依据与复核</h2>
+<p>按刚性台板、四块等刚度、可双向传力的点支承估算。忽略单块自身抗力矩和安装预应力。四角竖向位移满足同一平面，两个对角的位移和相等。这一额外条件与力和力矩平衡共同确定竖向反力。侧向只承受偏航力偶，同一 X 排的两个滑块等分。</p>
+<p>输入为 30 kg、±2.5 m/s²、250 mm/s、总质心 (30, 40, 160)，包含台板和工装。导轨合成阻力 20 N 是设计假设，实机应以低速拖动试验核对。驱动力线在 Y0、Z40，阻力在 Y0、Z57。a 为带符号加速度，D 为沿速度符号取值的阻力参数，真实阻力为 −D。正向减速时 a 为负且 D 为正，反向起步时两者均为负。无沿 X 的其他外力。静止时 D=0。</p>
+<p>令 s、t 分别为滑块 X、Y 位置的正负号，u=70、v=90，重力 W=mg，g=9.80665 m/s²。力用 N，距离用 mm，力矩用 N·mm。附加绕 X 的外力矩 T 默认为 0。</p>
+<pre><code class="language-text">推力 F      = ma + D
+Σ(x Rz)     = W·cx − ma·(cz−40) − D·(57−40) = A
+Σ(y Rz)     = W·cy − T                       = B
+Σ(x Ry)     = −ma·cy                         = C
+Rz(s,t)     = (W + s·A/u + t·B/v)/4
+Ry(s,t)     = s·C/(4u)
+Pe          = |Rz| + |Ry|
+</code></pre>
+<p><a href="https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf#page=11">HIWIN 式 1.8</a>给出 HG 双向等效载荷的加和规则。这里用各工况的峰值做静态额定量级初筛。力矩已通过四块间的力偶分担，避免把同一整台力矩重复施加在每块上。实际单块承受的局部力矩还需按连接刚度复核。</p>
+<p><strong>手算一个最重工况。</strong> 反向起步时 F=−95 N，W=294.1995 N，A=18165.985，B=11767.98，C=3000。单位均按上式。X、Y 均为正的滑块承担 171.12 N 竖向力和 10.71 N 侧向力。</p>
+<table>
+<thead>
+<tr>
+<th>时段</th>
+<th style="text-align: right;">推力 N</th>
+<th style="text-align: right;">Rz(−,−)</th>
+<th style="text-align: right;">Rz(−,+)</th>
+<th style="text-align: right;">Rz(+,−)</th>
+<th style="text-align: right;">Rz(+,+)</th>
+<th style="text-align: right;">最大 Pe，N</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>停留</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9.34</td>
+<td style="text-align: right;">74.72</td>
+<td style="text-align: right;">72.38</td>
+<td style="text-align: right;">137.76</td>
+<td style="text-align: right;">137.76</td>
+</tr>
+<tr>
+<td>正向加速</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">42.70</td>
+<td style="text-align: right;">108.07</td>
+<td style="text-align: right;">39.03</td>
+<td style="text-align: right;">104.40</td>
+<td style="text-align: right;">118.79</td>
+</tr>
+<tr>
+<td>正向匀速</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">10.55</td>
+<td style="text-align: right;">75.93</td>
+<td style="text-align: right;">71.17</td>
+<td style="text-align: right;">136.55</td>
+<td style="text-align: right;">136.55</td>
+</tr>
+<tr>
+<td>正向减速</td>
+<td style="text-align: right;">−55</td>
+<td style="text-align: right;">−21.59</td>
+<td style="text-align: right;">43.79</td>
+<td style="text-align: right;">103.31</td>
+<td style="text-align: right;">168.69</td>
+<td style="text-align: right;">179.40</td>
+</tr>
+<tr>
+<td>反向加速</td>
+<td style="text-align: right;">−95</td>
+<td style="text-align: right;">−24.02</td>
+<td style="text-align: right;">41.36</td>
+<td style="text-align: right;">105.74</td>
+<td style="text-align: right;">171.12</td>
+<td style="text-align: right;"><strong>181.83</strong></td>
+</tr>
+<tr>
+<td>反向匀速</td>
+<td style="text-align: right;">−20</td>
+<td style="text-align: right;">8.13</td>
+<td style="text-align: right;">73.50</td>
+<td style="text-align: right;">73.60</td>
+<td style="text-align: right;">138.97</td>
+<td style="text-align: right;">138.97</td>
+</tr>
+<tr>
+<td>反向减速</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">40.27</td>
+<td style="text-align: right;">105.65</td>
+<td style="text-align: right;">41.45</td>
+<td style="text-align: right;">106.83</td>
+<td style="text-align: right;">117.55</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://www.hiwin.de/en/Products/Linear-guideways/Blocks/Ball-guides/Series-HG-QH/HGW-QHW/HGW20CCZ0H/p/5-001114">型号页</a>与<a href="https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf#page=45">目录 G99TE24-2410，印刷页 42</a>给出单块 C=27.10 kN，C₀=36.68 kN。<a href="https://www.hiwin.de/medias/sys_master/hiwinDocumentMedia/h46/h09/14750854610974/HIWIN%20ASSEMBLY%20INSTRUCTIONS%20LINEAR%20GUIDEWAY/HIWIN-ASSEMBLY-INSTRUCTIONS-LINEAR-GUIDEWAY.PDF?attachment=true#page=77">另一份 HIWIN 安装资料的 HGW20CC 行</a>列 17.75 和 27.76 kN，未确认差异来源。按<a href="https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf#page=6">目录式 1.1 和表 1-1</a>取正常载荷筛查系数 3，C₀/Pe 约 201.73，换较小额定值仍有 152.67。两种资料均支持继续做结构验证，不能据此推算整机寿命、精度或可承受的冲击。订货前按实际供货版本确认。</p>
+<h2>3　用反例确定下一步</h2>
+<table>
+<thead>
+<tr>
+<th>变更</th>
+<th>计算结果</th>
+<th>工程处置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>质心移至 (0,0,160)</td>
+<td>单块峰值降至 106.91 N，最小竖向反力为 +40.19 N</td>
+<td>优先使工装靠近两轨中心，降低对反向受力连接的依赖</td>
+</tr>
+<tr>
+<td>质心偏至 (60,80,160)</td>
+<td>峰值升至 256.76 N，最小竖向反力为 −88.23 N</td>
+<td>复核台板挠曲、法兰连接与几何精度。不能只比较额定载荷</td>
+</tr>
+<tr>
+<td>在基准工况附加 ±0.25 N·m 滚转力矩</td>
+<td>峰值包络 182.53 N</td>
+<td>作为螺母反扭矩的敏感度试算，数值为假设，未据此选连接件</td>
+</tr>
+<tr>
+<td>导轨缩至 690，端距改 15</td>
+<td>孔距可整除，极位滑块仍越轨 13.75</td>
+<td><strong>拒绝短轨</strong>，恢复 780 并复核全行程</td>
+</tr>
+</tbody>
+</table>
+<h3>装配返工判断</h3>
+<p>按 <a href="https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf#page=38">HG20、Z0 表 2-1-22 和表 2-1-23</a>，安装侧基准平行度 P 参考上限为 25 μm。参考表中两座高度偏差 S₁ 按 500 mm 跨距给出，按表注比例折到 180 mm 为 130×180/500=46.8 μm。这是安装基准筛查，不能拿来作为工作台全行程定位指标。资料可由 <a href="https://hiwin.com/products/linear-guideways/hg-series/">HIWIN HG 系列入口</a>查找，部分历史 PDF 链接可能跳转或限制访问。</p>
+<p>先清洁和去毛刺，分开测未装轨的两条基准，再核装轨后的平行度和全行程拖动力。例中给两项读数各设 ±3 μm 的不确定度区间，仅用于演示。两项区间上限均不高于限值才落在范围内，任一项区间下限超过限值就要求返工，其余复测。以下均为模拟读数。</p>
+<table>
+<thead>
+<tr>
+<th>P / S₁，μm</th>
+<th>初筛结果</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12 / 18</td>
+<td>范围内</td>
+<td>上限分别 15、21</td>
+</tr>
+<tr>
+<td>24 / 45</td>
+<td>待复测</td>
+<td>上限 27、48，两项均跨界</td>
+</tr>
+<tr>
+<td>32 / 58</td>
+<td>超限</td>
+<td>下限 29、55，均越界</td>
+</tr>
+</tbody>
+</table>
+<h2>4　复跑与真机差距</h2>
+<p>在项目目录中运行，Python 标准库即可。</p>
+<pre><code class="language-powershell">py -3 -B -X utf8 guide.py
+py -3 -B -X utf8 -m unittest -v test_guide
+</code></pre>
+<p><a href="../guide.py">guide.py</a> 将每个工况的单块分力写入 <a href="../guide.json">guide.json</a>。<a href="../test_guide.py">test_guide.py</a> 用另选原点的矢量叉积复核三向力和力矩，并校验对角协调、反向反力、短轨拒收、装配界限和数据一致性。基准结果应出现 181.8315、−24.0175 和 31.25，六组测试为 OK。换工况后需要同步更新主轴和台板校核，避免只改一处。</p>
+<p>实机还需要实测座面形貌、预压和润滑引起的阻力、拖链侧拉、局部弹性变形、控制急停及螺栓受载。没有这些测量时，不能把四块等刚度结果当成各滚道接触应力。</p></section><section id="c4"><h1>T01 台板竖向刚度与工装位置</h1>
+<p><strong>设计意见</strong>　首轮试装优先把工装放在中间。20 kg 静载右移 45 mm 后，支脚处的平均下沉量从 1.26 增至 1.55 μm。偏心工况中，全板最大下沉约 2.51 μm，发生在右侧自由边。若测量头装在边缘，单看工装平均值会漏掉这个位置。</p>
+<p><img alt="两种工况同标尺位移图与中线剖面" src="../plate.svg" /></p>
+<p><a href="../plate.svg">独立打开位移图</a>　·　<a href="../checks/plate_screen.png">静态预览</a>　·　<a href="../plate.json">数值结果</a>　·　<a href="../plate.py">计算源程序</a>　·　<a href="../test_plate.py">复核程序</a></p>
+<p>图中下沉为正。两个工况共用色标。虚线框为滑块支承范围，四个方环对应实际设计中的四个 M8 工装接口。红点标记板上最大向下位移。图为数值分析结果，尚无实物试验。</p>
+<h2>1　研究哪个变形</h2>
+<p>考虑 <a href="../cad/T01.step">T01 台板</a> 从空台到装上工装的<strong>增量竖向变形</strong>。板厚和支承位置沿用装配设计，夹具的四个支脚通过面压力传力，滑块把力传到底座。自由边可以在四个支承区之间弯曲，也可以随支承一起倾斜。三种读数对应不同问题。</p>
+<table>
+<thead>
+<tr>
+<th>输出量</th>
+<th style="text-align: right;">居中</th>
+<th style="text-align: right;">右移 45 mm</th>
+<th>适用问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>四支脚载荷加权平均下沉，μm</td>
+<td style="text-align: right;">1.259</td>
+<td style="text-align: right;">1.555</td>
+<td>夹具整体相对固定基座移动了多少</td>
+</tr>
+<tr>
+<td>扣除滑块平均沉降拟合平面后的支脚平均值，μm</td>
+<td style="text-align: right;">0.769</td>
+<td style="text-align: right;">0.873</td>
+<td>在该模型下，扣除支承整体平移和倾斜后还剩多少下沉</td>
+</tr>
+<tr>
+<td>全板最大向下位移，μm</td>
+<td style="text-align: right;">1.540</td>
+<td style="text-align: right;">2.511</td>
+<td>极值在哪里，是否和测量点重合</td>
+</tr>
+<tr>
+<td>最大下沉节点 (X, Y)，mm</td>
+<td style="text-align: right;">(0, 0)</td>
+<td style="text-align: right;">(120, 0)</td>
+<td>端部测头是否需要单独验证</td>
+</tr>
+<tr>
+<td>支承拟合平面沿 X 方向斜率，μrad</td>
+<td style="text-align: right;">约 0</td>
+<td style="text-align: right;">4.258</td>
+<td>两排支承沉降差产生多少倾斜</td>
+</tr>
+</tbody>
+</table>
+<p>这里多保留数位用于复算。当前未实测支承刚度，结果只宜按量级使用。分析对象为台板 Z 向静变形，不能与 丝杠热伸长直接相加。</p>
+<h2>2　几何、材料与边界从哪里来</h2>
+<ul>
+<li><strong>几何。</strong> 240×260×22 mm 等厚板，台板局部坐标 X=±120、Y=±130。省略孔、圆角、螺纹、螺母座的局部加强和轴向传动约束。使用装配尺寸构造等效中面，未对带孔实体直接划网格。</li>
+<li><strong>材料。</strong> 候选 6061-T651。按 <a href="https://online.kaiseraluminum.com/depot/PublicProductInformation/Document/1015/Kaiser_Aluminum_6061_Sheet_Coil_and_Plate.pdf#page=1">Kaiser Aluminum 6061 板材参数表第 1 页</a> T6、T651 公制栏取弹性模量 E=68.3 GPa，即 68,300 N/mm²。泊松比取 0.33，参照 <a href="https://www.hydro.com/globalassets/01-products--services/extruded-profiles/americas/ena-resources/sales-literature/pipe_tube_combined_july_2023_gelato.pdf#page=12">Hydro 铝合金弹性计算参数</a>，作为材料近似。查阅日期为 2026 年 12 月 27 日。实际批次材料、残余应力及加工平面度待查。</li>
+<li><strong>载荷。</strong> 四脚分担 20×9.80665=196.133 N，每脚 49.033 N。方环外边 20 mm，内边 12 mm，单脚面积 256 mm²，等效均布压力约 0.192 MPa。中心空区避开 M8 孔。居中用 X=−45、+45，偏心用 X=0、+90，两种工况都用 Y=±42。假设四脚等压，工装本身的刚度和拧紧顺序未建模。偏心左侧脚靠近螺母座沉孔，名义平面余量仅 42−10−26−5.5=0.5 mm，需检查定位误差、毛刺和螺头高度。</li>
+<li><strong>支承。</strong> 四个 <a href="https://www.hiwin.de/en/Products/Linear-guideways/Blocks/Ball-guides/Series-HG-QH/HGW-QHW/HGW20CCZ0H/p/5-001114">HGW20CCZ0H 滑块</a> 中心为 (±70, ±90) mm。每块取钢体外廓 50.5×63 mm 为等效受力区，省略局部减重槽和孔。每区合成竖向刚度暂取 100 N/μm，作为滑块、连接、导轨及底座共同作用的<strong>设计假设</strong>。将其按面积分布，单位面积系数为 100,000/(50.5×63) N/mm³。台板四边自由，支承区只对竖向位移施加弹簧反力，不锁死转角。分布反力在有限面积内也能产生抗转动作用。</li>
+<li><strong>适用范围。</strong> 在预紧连接的工作点附近作小变形双向线性化。无台板自重、加减速力、切削力、热载荷和冲击。空台已有自重变形在增量比较中扣除。<a href="#c3">导轨校核</a>针对 30 kg 全部移动质量和质心包络。这里改变的是其中 20 kg 工装的位置，不能把两次分析的质心或支反力混用。</li>
+</ul>
+<h2>3　如何计算和检查</h2>
+<p>采用 Reissner–Mindlin 厚板四节点矩形单元。每节点三个自由度为竖向位移 w 和两个沿坐标方向的截面斜率 βx、βy。考虑横向剪切，取剪切修正系数 5/6。弯曲刚度与剪切刚度如下，长度单位为 mm。</p>
+<pre><code class="language-text">D = E t³ / [12(1−ν²)]
+G = E / [2(1+ν)]
+S = (5/6) G t
+弯曲应变量 = [βx,x  βy,y  βx,y+βy,x]
+剪切应变量 = [w,x−βx  w,y−βy]
+</code></pre>
+<p>程序对弯曲使用双线性形函数。剪切采用 MITC4 类边中点插值，X 剪切在上下边中点评估并沿 Y 插值，Y 剪切反向处理，以减轻剪切锁死。<a href="https://www.math.ualberta.ca/ijnam/Volume-14-2017/No-1-17/2017-01-03.pdf#page=1">混合插值板单元方法背景</a>可供核对。弯曲与剪切项按 2×2 高斯积分组装。支脚和滑块边缘与网格相交时，先裁出有效子矩形，再积分形函数与形函数乘积。这样各网格的载荷面积、总力和力臂保持不变。</p>
+<h3>网格收敛</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">网格边长，mm</th>
+<th style="text-align: right;">单元数</th>
+<th style="text-align: right;">自由度</th>
+<th style="text-align: right;">居中支脚均值，μm</th>
+<th style="text-align: right;">偏心支脚均值，μm</th>
+<th style="text-align: right;">偏心全板最大，μm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">624</td>
+<td style="text-align: right;">2,025</td>
+<td style="text-align: right;">1.25113</td>
+<td style="text-align: right;">1.54506</td>
+<td style="text-align: right;">2.50114</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2,496</td>
+<td style="text-align: right;">7,791</td>
+<td style="text-align: right;">1.25741</td>
+<td style="text-align: right;">1.55269</td>
+<td style="text-align: right;">2.50884</td>
+</tr>
+<tr>
+<td style="text-align: right;">2.5</td>
+<td style="text-align: right;">9,984</td>
+<td style="text-align: right;">30,555</td>
+<td style="text-align: right;">1.25913</td>
+<td style="text-align: right;">1.55474</td>
+<td style="text-align: right;">2.51074</td>
+</tr>
+</tbody>
+</table>
+<p>以细网格结果为分母，5 到 2.5 mm 网格的两种工况支脚均值变化均小于 0.14%，峰值变化均小于 0.08%。扣除支承拟合平面后的均值变化小于 0.24%。这些变化只反映当前离散方法的敏感度。</p>
+<h3>两个独立的解析解</h3>
+<table>
+<thead>
+<tr>
+<th>对照工况</th>
+<th style="text-align: right;">解析值，μm</th>
+<th style="text-align: right;">数值值，μm</th>
+<th style="text-align: right;">相对差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>240 mm 跨度、两端简支、两侧自由、ν=0 的等厚条带，均布压力 0.02 N/mm²</td>
+<td style="text-align: right;">14.48628</td>
+<td style="text-align: right;">14.47638</td>
+<td style="text-align: right;">0.0683%</td>
+</tr>
+<tr>
+<td>240×260 mm 四边简支板，双正弦压力峰值 0.01 N/mm²，ν=0.33</td>
+<td style="text-align: right;">1.52693</td>
+<td style="text-align: right;">1.52662</td>
+<td style="text-align: right;">0.0203%</td>
+</tr>
+</tbody>
+</table>
+<p>第一例采用每单位宽度的 Timoshenko 梁中点解 5qL⁴/(384EI)+qL²/(8S)，I=t³/12。第二例令 k²=(π/240)²+(π/260)²，简支边约束挠度和切向斜率，中心解为 q/(Dk⁴)+q/(Sk²)。两个对照用于检查程序，边界条件与真实台板模型不同。单元还检查刚度矩阵对称性及三个刚体零能模式。</p>
+<h3>合力与力矩闭合</h3>
+<p>偏心工况下，左排单块反力约 19.226 N，右排单块约 78.841 N。对分布反力逐点积分，竖向合力为 196.133 N，沿 X 一阶矩为 8,825.985 N·mm，沿 Y 一阶矩约为零。按外载独立复算，196.133×45=8,825.985。计算合矩时保留支承区内压力分布，若只用块中心乘净反力会漏掉局部力矩。测试另以 (−19,31) mm 为原点复查，允许的合矩不平衡为 0.0001 N·mm。</p>
+<p>偏心左侧滑块净反力仍为正，但局部竖向增量最低约 −0.255 μm，说明该处可能减压。由于未输入螺栓初始预紧量，不能据此判定接触已经分离。若试装时出现接触痕迹不均或卸载不回零，需要用螺栓预紧和单边接触模型复核。</p>
+<h2>4　换哪些参数会改变设计判断</h2>
+<p>下表均为 2.5 mm 网格结果。各行只改一项，保持工装载荷和安装平面不变。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">单块等效刚度，N/μm</th>
+<th style="text-align: right;">厚度，mm</th>
+<th style="text-align: right;">居中支脚均值，μm</th>
+<th style="text-align: right;">偏心支脚均值，μm</th>
+<th style="text-align: right;">偏心全板最大，μm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">1.829</td>
+<td style="text-align: right;">2.335</td>
+<td style="text-align: right;">3.694</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">1.259</td>
+<td style="text-align: right;">1.555</td>
+<td style="text-align: right;">2.511</td>
+</tr>
+<tr>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">0.746</td>
+<td style="text-align: right;">0.880</td>
+<td style="text-align: right;">1.444</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">1.695</td>
+<td style="text-align: right;">2.037</td>
+<td style="text-align: right;">3.337</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">1.004</td>
+<td style="text-align: right;">1.269</td>
+<td style="text-align: right;">2.017</td>
+</tr>
+</tbody>
+</table>
+<p>单块刚度假设从 50 到 300 时，偏心支脚均值相差约 1.45 μm。把板从 22 加厚到 26 mm 的模拟改善约 0.29 μm，和把现有工装移回中间接近。应先确认支承柔度和工装位置。18、26 mm 仅为刚度敏感性分析，尚未复核攻丝余量、螺栓长度、载荷高度、移动质量及驱动惯量。现有装配仍采用 22 mm。</p>
+<p><strong>实物验证建议</strong>　将参考表座固定在独立基准上，在四块上方、工装脚附近及板中心分别记录空载、加载和卸载读数。两种安装位置均需复测。记录温度、量具分辨力、重复性和不确定度。先检查卸载回零，再拟合支承平面并比较残余变形。若不确定度覆盖两种安装位置的差异，仅凭这次比较无法确认改善。</p>
+<h2>5　如何复跑</h2>
+<p>从本项目目录运行。源程序仅依赖 NumPy、SciPy 和 Python 标准库，图像直接由计算结果生成。此次使用 Python 3.12、NumPy 2.5.5、SciPy 1.18.1。</p>
+<pre><code class="language-powershell">$python = 'python'
+&amp; $python -B -X utf8 plate.py
+&amp; $python -B -X utf8 -m unittest -v test_plate
+</code></pre>
+<p>请使用已安装 NumPy 和 SciPy 的解释器。脚本生成 plate.json 和 plate.svg，终端应出现 1.259127、1.554737 和两个解析误差。七组单元测试应显示 OK。遇到平衡或积分断言失败时，先检查弹簧 N/μm 与 N/mm 的千倍换算、支脚面积以及边界约束，再查求解器。工程模型、程序和复核由助手完成，未做实体加载试验。</p></section></html>

@@ -1,0 +1,72 @@
+{
+  "sha256": "6968cc0569f1808d6cf0ce41f173c2e5c0cf093f25041c2e3837f728525a323b",
+  "solids": 125,
+  "prototypes": 34,
+  "nominal": [
+    {
+      "x": 0,
+      "angle": 0,
+      "checks": 226,
+      "conflicts": []
+    },
+    {
+      "x": -250,
+      "angle": 0,
+      "checks": 20,
+      "conflicts": []
+    },
+    {
+      "x": -177.5,
+      "angle": 270.0,
+      "checks": 26,
+      "conflicts": []
+    },
+    {
+      "x": -125,
+      "angle": 180,
+      "checks": 26,
+      "conflicts": []
+    },
+    {
+      "x": -51.25,
+      "angle": 45.0,
+      "checks": 28,
+      "conflicts": []
+    },
+    {
+      "x": 53.75,
+      "angle": 225.0,
+      "checks": 26,
+      "conflicts": []
+    },
+    {
+      "x": 125,
+      "angle": 180,
+      "checks": 26,
+      "conflicts": []
+    },
+    {
+      "x": 187.5,
+      "angle": 90.0,
+      "checks": 28,
+      "conflicts": []
+    },
+    {
+      "x": 250,
+      "angle": 0,
+      "checks": 20,
+      "conflicts": []
+    }
+  ],
+  "margins_mm": {
+    "rail_end": 31.25,
+    "plate_BK": 12,
+    "bracket_BK": 60.5,
+    "bracket_BF": 60,
+    "rail_riser_to_bracket": 33,
+    "flag_to_pickup": 2,
+    "flange_to_deck": 3.0
+  },
+  "lower4_overlap_mm3": 101.0167876667506,
+  "shortrail_margin_mm": -13.75
+}
